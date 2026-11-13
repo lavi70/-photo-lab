@@ -1,0 +1,2 @@
+python-telegram-bot>=21.6,<23
+playwright>=1.48,<2
