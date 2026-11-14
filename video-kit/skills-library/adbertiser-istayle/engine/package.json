@@ -1,0 +1,26 @@
+{
+  "name": "adbertiser-istayle-engine",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Remotion engine for the Adbertiser Istayle skill",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.526",
+    "@remotion/google-fonts": "4.0.526",
+    "@remotion/three": "4.0.526",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.526",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3"
+  }
+}
