@@ -56,6 +56,13 @@ the picture first, then mix SFX last.
 These are reference text: tools inside them may need API keys or installs; ask before installing anything.
 For Hebrew UGC ads, the user's own `video-ad-editor` skill (if available) takes precedence; use this kit for its sounds.
 
+## Video types, brief and style words
+Read `video-types.md` (next to this file) for anything that is not a plain SFX job: the 5 video types (motion graphics,
+camera/talking head, cinematic, mockup, avatar) and how to build each, the 5-point brief (type, message, goal, audience,
+audio), approval of the script before a long render, the style "magic words" (kinetic typography, technical drawing,
+pseudo-3D, one-shot camera, cinematic finish, match cut, beat-synced) and the learning loop (write every praise and
+correction from the user into the skill).
+
 ## You cannot watch or listen
 Probe with ffprobe, extract frames (`ffmpeg -vf fps=2` / contact sheets), transcribe if whisper is available,
 and say plainly what you checked.
