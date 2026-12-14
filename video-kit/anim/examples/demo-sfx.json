@@ -1,0 +1,15 @@
+{"sfx_gain_db": -4, "music": "music.wav", "music_gain_db": -16, "events": [
+ {"sound":"whoosh-fast-hard","at":0.05},{"sound":"pop-large-in","at":0.62},
+ {"sound":"adbertiser/scribble_1","at":2.15,"gain_db":-4},{"sound":"writing-scribble","at":2.45,"gain_db":-5},
+ {"sound":"notification-error-soft","at":4.35},{"sound":"impact-light-hard","at":4.35},
+ {"sound":"whoosh-fast-medium","at":6.0},{"sound":"pop-large-bubble","at":6.15},
+ {"sound":"shimmer-long-bright","at":8.1,"gain_db":-6},{"sound":"notification-success-sparkle","at":8.4},
+ {"sound":"time-countdown","at":10.3,"gain_db":-8},
+ {"sound":"money-coin-drop","at":12.4,"gain_db":-4},
+ {"sound":"pop-large-in","at":14.15},{"sound":"pop-large-in","at":14.43},{"sound":"pop-large-in","at":14.71},
+ {"sound":"adbertiser/scribble_2","at":16.5,"gain_db":-6},{"sound":"money-card-tap","at":16.78},
+ {"sound":"adbertiser/stamp","at":18.45},{"sound":"pop-large-bubble","at":18.85},
+ {"sound":"adbertiser/swoosh_rise","at":20.35},
+ {"sound":"whoosh-medium-soft","at":22.3},{"sound":"notification-success-sparkle","at":22.55,"gain_db":-4},
+ {"sound":"click-button-firm","at":24.4},{"sound":"click-button-firm","at":25.2}
+]}

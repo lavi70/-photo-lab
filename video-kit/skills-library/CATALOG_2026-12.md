@@ -215,3 +215,20 @@ Reference skills: open the SKILL.md that matches the job. All MIT unless noted. 
 
 ## alvana-audio  (seyedpouramir/alvana-audio, MIT (code) / CC0 (audio))
 - `alvana-audio/skill/alvana-audio/SKILL.md` **alvana-audio**: Free music (157 tracks, CC0 / CC BY) and sound effects (1,200+, CC0) for videos from the public Alvana Audio library on GitHub — search, download only the needed files, place effects on the visible events and music on th
+
+## Animation & motion graphics (added 2026-12-14)
+- `motion-skills-iart/` (iart-ai/motion-skills, MIT) contains:
+  - animation-principles (12 principles, easing curves)
+  - animated-infographic
+  - chart-animation
+  - lower-thirds
+  - javascript-animation
+  - explainer-video
+  - talking-head-b-roll
+  - motion-art-direction
+  - remotion-video
+  - repo-launch-video
+- `hyperframes-motion/` (2boysfromtown/hyperframes-motion, MIT): After-Effects-style HTML+GSAP motion graphics, kinetic typography and 4 templates at 9:16 (including a flash-sale ad).
+- `xfade-easing/` (scriptituk/xfade-easing, MIT): eased ffmpeg xfade expressions and ported GL transitions for stock ffmpeg.
+- `ffmpeg-transitions/` (Rickkorsten/ffmpeg-transitions, MIT): concatenate clips with xfade transitions.
+- Our own engine: `../anim/`, which renders message animations as transparent overlays (see its README).

@@ -1,6 +1,6 @@
 ---
 name: video-edit-kit
-description: Local library for editing video ads, Reels, TikToks and Shorts (Facebook/Instagram creatives). 1,031 free CC0 sound effects (whooshes, transitions, pops, risers, impacts, dings, cash register, glitches, typing, UI clicks, stings) with a search-and-mix tool, plus a reference library of open-source editing and Meta-ads skills. Use whenever the user sends a video to edit, asks for sound effects / SFX / transitions / סאונד / אפקטים / מעברים, or wants an ad, reel or creative cut.
+description: Local library for editing video ads, Reels, TikToks and Shorts (Facebook/Instagram creatives). 1,031 free CC0 sound effects (whooshes, transitions, pops, risers, impacts, dings, cash register, glitches, typing, UI clicks, stings) with a search-and-mix tool, a message-animation engine (arrows, rings, check/X, kinetic Hebrew text, counters, timers, price slams, stamps, benefit chips, CTA buttons, flashes, punch-zoom/shake), plus a reference library of open-source editing and Meta-ads skills. Use whenever the user sends a video to edit, asks for sound effects / SFX / transitions / animations / motion graphics / סאונד / אפקטים / מעברים / אנימציות, or wants an ad, reel or creative cut.
 ---
 
 # Video edit kit
@@ -53,6 +53,35 @@ A problem→solution ad switches mood at the reveal flash (dark → upbeat). "in
 Every shot gets the sound of its world, quietly (~-26 dB under the voice): water hiss under jet/flosser shots, a running
 tap under a tap shot, bathroom/room tone, footsteps, door, paper, keyboard. Search: `sfx.py search ambience bed`,
 `sfx.py search water`, `sfx.py search footsteps`… (`alvana/ambience/*` are seamless loops, `bed: true`).
+
+## Message animations (video-kit/anim — renders transparent overlays, then composites)
+Full reference: `video-kit/anim/README.md`. It has the types table, which message each type carries, the sound to pair with it, and the rules.
+
+```bash
+node video-kit/anim/anim.mjs still spec.json 2.3 look.png       # check one frame (then Read the png)
+node video-kit/anim/anim.mjs compose ad.mp4 spec.json out.mp4   # overlay + punch/push/shake camera fx, keeps audio
+python3 video-kit/tools/sfx.py mix out.mp4 sfx.json -o final.mp4  # sounds on the same timestamps
+```
+
+**Types:**
+- arrow, ring, cross, check
+- pop (kinetic words, `hl` yellow), highlight, bar (text-hook strip)
+- counter, timer, price, stamp, chips
+- emoji, sparkle, bubble, ba (before/after)
+- cta, chev, lens, flash, dim
+
+**Fx:** punch, push, shake.
+
+**How to use them:**
+- Start each element on its spoken word.
+- One focal animation at a time.
+- Every element gets a sound.
+- Keep text in the top third or bottom fifth.
+- No fake timers or prices: animate only true claims.
+
+Always check a contact sheet of `still` frames before the full render; a full render takes ~35 s for 26 s of video.
+
+Bigger GSAP motion graphics (reference) live in `skills-library/hyperframes-motion`. Animation principles, lower thirds and infographics are in `skills-library/motion-skills-iart`. Eased and GL xfade transitions are in `skills-library/xfade-easing`.
 
 ## Levels (voice-led ads)
 Voice ≈ -21 LUFS-short, music ≈ 10 dB under the voice (-31), SFX hits ≈ -38 average but peaks on the moment,
