@@ -31,6 +31,47 @@ Ids: sfx-kit ids bare (`riser-2s-soft`), others prefixed (`adbertiser/pop_bubble
 The video stream is copied untouched; only audio is re-encoded. For a full edit (cuts, captions, zooms) render
 the picture first, then mix SFX last.
 
+## Background music (video-kit/music: 44 CC0 tracks, 11 moods, -16 LUFS, beat maps)
+`python3 video-kit/tools/music.py search <mood/words>` · `music.py fit <mood/track> <seconds> out.wav [--from-drop]`
+(cuts on a bar line, 1.5 s fade ending exactly at the ad length). Every track has a cue file (`*.json`): bpm, beats, bars,
+drops, breaks, intro_end, energy curve, to cut and land flashes on the beat.
+Which mood for which ad:
+| Ad | Mood | Tracks |
+|---|---|---|
+| Product demo, UGC "wow", offer, sale | upbeat / funk (start: instant) | upbeat/bouncing, upbeat/happy-dance, funk/breath, funk/make-money |
+| Friendly UGC talk, lifestyle, voice-message feel | lofi / chill | lofi/2-hour-delay, lofi/something-in-the-air, chill/childhood |
+| Problem / fear / "what's really happening" | dark / ambient (low) | dark/game-over-4, ambient/cave-5, ambient/cave-1 |
+| Emotional regret / pain story | sad | sad/mixed-signals, sad/all-the-way-sad |
+| Trendy reel, fast cuts, tech | hiphop / synthwave | hiphop/hard-mode, synthwave/50-over-the-speed-limit |
+| Brand intro / logo / opener | intro | intro/beginning-7, intro/beginning-5 |
+| Calm, premium, wellness | calm | calm/you-loved-me-once |
+A problem→solution ad switches mood at the reveal flash (dark → upbeat). "instant" tracks have beat+melody from frame 1
+(hooks); "builds" tracks start quiet. The full Alvana library (157 tracks, 15 moods) can be fetched on demand:
+`node video-kit/skills-library/alvana-audio/tools/get.mjs search <words>` / `get <id>` (GitHub raw, no key).
+
+## Background sound / ambience (not only hits)
+Every shot gets the sound of its world, quietly (~-26 dB under the voice): water hiss under jet/flosser shots, a running
+tap under a tap shot, bathroom/room tone, footsteps, door, paper, keyboard. Search: `sfx.py search ambience bed`,
+`sfx.py search water`, `sfx.py search footsteps`… (`alvana/ambience/*` are seamless loops, `bed: true`).
+
+## Levels (voice-led ads)
+Voice ≈ -21 LUFS-short, music ≈ 10 dB under the voice (-31), SFX hits ≈ -38 average but peaks on the moment,
+ambience -26 to -30, final master -14 LUFS / -1 dBTP. Never an effect louder than the voice; max 4-5 uses of the same sound.
+
+## Skills catalog (downloaded 2026-12, 185 skills)
+`video-kit/skills-library/CATALOG_2026-12.md` lists every new skill with what it does. Highlights:
+* **On-screen effects / animation / demos**: `claude-editing-skills/` (88 motion-graphics skills: animated captions,
+  highlight, circles, stickers, kinetic text, glitch, transitions), `motion-graphics-skills/` (launch video, motion effects,
+  3D title, reel export), `bang-motion/` (HTML+GSAP openers, kinetic typography), `motion-video-kit/`.
+* **Ads**: `remotion-ads/` (Reels/carousel ads), `inreels-ad-skills/` (UGC ads, static creatives), `ugc-reaction-studio/`
+  (phone-real UGC reaction ads), `ai-video-marketing/` (hooks, UGC scripts), `ad-creative-evaluator/` (score an ad on an
+  8-dimension rubric before delivery).
+* **Editing pipelines**: `ai-video-editing-skills/` (41 skills: captions, pauses, b-roll), `favstash-video-editing/`,
+  `video-agent-skills/`, `pro-video-editor/` (ffmpeg, hooks, pacing), `remotion-skill/`.
+* **Audio**: `alvana-audio/` (skill + tools: search/get/mix with correct levels, cue/beat maps).
+Tools inside these skills may need Node/Remotion/API keys; read their setup first and never run a third-party installer
+without reason.
+
 ## Mixing rules of thumb
 - SFX sit ~15-20 dB under the voice; under speech use the soft variants (`under_voiceover_db` in sounds.json).
 - Whoosh/swish: peak on the cut. Riser: ends on the reveal, then a hit or shimmer. Pop: on the frame text appears.

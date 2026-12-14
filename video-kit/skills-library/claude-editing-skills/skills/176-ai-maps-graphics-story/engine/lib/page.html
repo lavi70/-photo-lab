@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}
+@font-face{font-family:Inter;src:url(/data/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Inter;src:url(/data/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Inter;src:url(/data/fonts/inter-latin-800-normal.woff2) format('woff2');font-weight:800}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="/data/d3.min.js"></script><script src="/data/topojson-client.min.js"></script>
+<script type="module">
+import { makeMap } from '/lib/map.js';
+import { timing } from '/lib/timing.js';
+try {
+  await Promise.all([600, 700, 800].map((w) => document.fonts.load(`${w} 40px Inter`)));
+  const words = await fetch('/work/words.json').then((r) => (r.ok ? r.json() : []));
+  const T = timing(words);
+  const story = (await import('/reel/story.js')).default(T);
+  const m = await makeMap(document.getElementById('c'), { data: '/data', story, words });
+  window.draw = m.draw; window.cues = m.cues; window.names = m.names; window.duration = story.duration ?? (words.length ? words[words.length - 1].e + 1.2 : 10); window.ready = true;
+} catch (e) { window.error = String(e.stack || e); }
+</script>

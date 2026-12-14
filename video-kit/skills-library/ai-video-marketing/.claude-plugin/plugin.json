@@ -1,0 +1,13 @@
+{
+  "name": "ai-video-marketing",
+  "description": "AI video marketing skills for AI agents — content research, hooks and scripts in your voice, posting, and video editing",
+  "version": "1.0.0",
+  "author": {
+    "name": "Matt Penny"
+  },
+  "homepage": "https://github.com/matt-j-penny/ai-video-marketing",
+  "repository": "https://github.com/matt-j-penny/ai-video-marketing",
+  "license": "MIT",
+  "skills": "./skills",
+  "commands": "./commands"
+}

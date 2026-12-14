@@ -1,0 +1,15 @@
+# id | text      (one line per spoken sentence; ids are used by story.js for timing)
+hook | Europe has forty-four countries.
+tease | But where does Eastern Europe start? And what even is Central Europe?
+settle | Let's settle it the way the United Nations does.
+count | Only Africa and Asia have more countries.
+people | And almost seven hundred and fifty million people live here.
+north | Up north is Northern Europe: the UK and Ireland, Iceland, Norway, Sweden, Finland, Denmark, and the three Baltic states.
+west | Western Europe is France, Germany, Belgium, the Netherlands, Luxembourg, Switzerland and Austria, plus tiny Monaco and Liechtenstein.
+south | Southern Europe runs from Portugal and Spain, through Italy, all the way to Greece and most of the Balkans.
+east | And Eastern Europe is Poland, Czechia, Slovakia, Hungary, Romania, Bulgaria, Moldova, Ukraine, Belarus, and Russia. All of it.
+where | So where is Central Europe?
+none | On the UN list, it doesn't exist.
+twist | That's why Germany counts as Western, and Poland counts as Eastern.
+cyprus | And Cyprus? It's in the European Union, but the UN puts it in Western Asia.
+end | Now you know.

@@ -39,6 +39,15 @@ def build_index():
             "file": os.path.join("adbertiser", s["file"]), "duration": s["duration"],
             "sync": None, "desc": s.get("description", ""), "tags": s.get("tags", []),
         })
+    al = os.path.join(SFX, "alvana", "index.json")
+    if os.path.exists(al):
+        for s in json.load(open(al))["sfx"]:
+            out.append({
+                "id": "alvana/" + s["id"].split("/", 1)[1], "pack": "alvana", "category": s.get("cat", ""),
+                "file": os.path.join("alvana", s["file"]), "duration": s.get("dur"),
+                "sync": s.get("peak"), "desc": " ".join(s.get("tags", [])) + (" (ambience bed, loops)" if s.get("bed") else ""),
+                "tags": s.get("tags", []) + [s.get("cat", "")],
+            })
     kdir = os.path.join(SFX, "kenney")
     for cat in sorted(os.listdir(kdir)):
         p = os.path.join(kdir, cat)
