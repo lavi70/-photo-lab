@@ -83,6 +83,27 @@ Always check a contact sheet of `still` frames before the full render; a full re
 
 Bigger GSAP motion graphics (reference) live in `skills-library/hyperframes-motion`. Animation principles, lower thirds and infographics are in `skills-library/motion-skills-iart`. Eased and GL xfade transitions are in `skills-library/xfade-easing`.
 
+## Replacing the hook of an existing ad (user rules)
+1. **No footage that already appears in the ad.**
+   - Frame-match every library clip and source video against the ad. Normalised 18x32 grey thumbnails at 6 fps work; a median best match ≥ 0.86 means "used".
+   - Also exclude other clips of the same people or source, not only the exact clip.
+   - Take hook shots from *other* creatives.
+2. **Few shots, held.** For a ~4 s hook, use 3 shots of ~1–1.5 s (one per idea), not 5 fast cuts. Move inside a shot with a slow push or pull instead of cutting.
+3. **Keep the ad's own music under the new hook.**
+   - Remove the voice from the old hook (`pip install "audio-separator[cpu]"`, model `UVR-MDX-NET-Inst_HQ_3.onnx`).
+   - Lay the instrumental stretch that **ends exactly at the join**, so the music continues seamlessly into the ad.
+   - Don't swap in new music.
+4. **Background sound must fit the picture.**
+   - Use the source clip's real sound when it has some (plier clicks, room tone).
+   - Otherwise design one: a scrub texture for brushing, a wet slime for food. Keep it under the voice.
+5. **A hook is built, not filled:**
+   - A pattern-interrupt first frame (unusual image + punch-in).
+   - The avatar.
+   - A belief-breaking line (open loop).
+   - **Proof on screen by ~3 s.**
+   - End with a small music effect into the join (riser + soft hit + white flash).
+6. **Match the ad's caption style exactly.** Use the anim `cap` type. Reframe shots so the action sits above the caption line.
+
 ## Levels (voice-led ads)
 Voice ≈ -21 LUFS-short, music ≈ 10 dB under the voice (-31), SFX hits ≈ -38 average but peaks on the moment,
 ambience -26 to -30, final master -14 LUFS / -1 dBTP. Never an effect louder than the voice; max 4-5 uses of the same sound.
