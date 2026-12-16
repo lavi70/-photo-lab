@@ -314,6 +314,21 @@
     return lt => { const p = E.backBig(prog(lt, 0, .3)); g.style.transformOrigin = `${cx}px ${cy}px`; g.style.transform = `scale(${p})`; g.style.opacity = 1 - outP(lt, s.dur); };
   };
 
+  // CAP: word-exact caption, DR-ad style — whole line pops in, white with thick black outline, *keyword* in yellow.
+  // {text:'לילד *גשר*', at:[.5,.70], size, font:'Rubik'|'Heebo', weight, kw:'#FFD000', stroke}
+  F.cap = s => {
+    const size = (s.size || 76) * S;
+    const html = s.text.replace(/\*([^*]+)\*/g, `<span style="color:${s.kw || '#FFD000'}">$1</span>`);
+    const b = el('div', { position: 'absolute', left: '50%', top: (s.at ? s.at[1] : .7) * H + 'px', whiteSpace: 'nowrap', direction: 'rtl',
+      fontFamily: s.font || 'Rubik', fontWeight: s.weight || 900, fontSize: size + 'px', lineHeight: 1, color: s.color || '#fff',
+      WebkitTextStroke: `${(s.stroke ?? 13) * S}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${4 * S}px ${8 * S}px rgba(0,0,0,.45)` }, root, html);
+    return lt => {
+      const p = prog(lt, 0, s.popDur || .14), e = 1 - Math.pow(1 - p, 3);
+      b.style.transform = `translate(-50%,-50%) scale(${(s.pop === false ? 1 : .6 + .4 * e)})`;
+      b.style.opacity = s.fade === false ? 1 : (1 - outP(lt, s.dur, .06));
+    };
+  };
+
   // FLASH: full-frame color flash (on reveals / beat drops). {color, peak}
   F.flash = s => {
     const f = el('div', { position: 'absolute', inset: 0, background: s.color || '#fff' });

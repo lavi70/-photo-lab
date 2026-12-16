@@ -39,6 +39,7 @@ Finally normalise the mix to about −14 LUFS.
 
 | type | message | key params | sound to pair |
 |---|---|---|---|
+| `cap` | word-exact DR caption: whole line pops, white + thick black outline, `*keyword*` in yellow (Rubik 900, y≈0.70) | text, at, size, font, kw, stroke, fade | — |
 | `arrow` | "look here": points at the problem/feature | from, to, bend, color, width, draw | `writing-scribble`, `adbertiser/scribble_1` |
 | `ring` | marker circle around a spot (plaque, the jet, the detail) | at, r, ry, color | `writing-scribble` |
 | `cross` | wrong / the old way fails (with a small shake) | at, size | `notification-error-soft` + `impact-light-hard` |
