@@ -89,10 +89,10 @@ Bigger GSAP motion graphics (reference) live in `skills-library/hyperframes-moti
    - Also exclude other clips of the same people or source, not only the exact clip.
    - Take hook shots from *other* creatives.
 2. **Few shots, held.** For a ~4 s hook, use 3 shots of ~1–1.5 s (one per idea), not 5 fast cuts. Move inside a shot with a slow push or pull instead of cutting.
-3. **Keep the ad's own music under the new hook.**
-   - Remove the voice from the old hook (`pip install "audio-separator[cpu]"`, model `UVR-MDX-NET-Inst_HQ_3.onnx`).
-   - Lay the instrumental stretch that **ends exactly at the join**, so the music continues seamlessly into the ad.
-   - Don't swap in new music.
+3. **No music under the hook** (user preference: music under the hook reads as background noise).
+   - The hook is voice plus real or foley sounds only.
+   - The ad's music comes in after the join.
+   - Never use music separated from a mixed ad: it leaves a muffled, artefact-laden bed.
 4. **Background sound must fit the picture.**
    - Use the source clip's real sound when it has some (plier clicks, room tone).
    - Otherwise design one: a scrub texture for brushing, a wet slime for food. Keep it under the voice.
