@@ -39,6 +39,7 @@ Finally normalise the mix to about −14 LUFS.
 
 | type | message | key params | sound to pair |
 |---|---|---|---|
+| `pill` | modern Hebrew caption: white rounded box, bold black Heebo, `*keyword*` (+ trailing punctuation) in red; move `at` beside the subject per phrase | text, at, size, kw, bg, color, radius | — |
 | `cap` | word-exact DR caption: whole line pops, white + thick black outline, `*keyword*` in yellow (Rubik 900, y≈0.70) | text, at, size, font, kw, stroke, fade | — |
 | `arrow` | "look here": points at the problem/feature | from, to, bend, color, width, draw | `writing-scribble`, `adbertiser/scribble_1` |
 | `ring` | marker circle around a spot (plaque, the jet, the detail) | at, r, ry, color | `writing-scribble` |

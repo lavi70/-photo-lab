@@ -329,6 +329,22 @@
     };
   };
 
+  // PILL: modern Hebrew caption — white rounded box, bold black text, *keyword* in red (trailing , . ! ? take the keyword colour).
+  // Place it beside the subject, not on it (vary `at` per phrase, e.g. [.5,.63] / [.3,.5] / [.7,.78]).
+  // {text:'כשהקטן שלי *חולה*,', at:[.5,.63], size (60=default at 1080 wide), kw:'#D61833', bg:'#fff', color:'#111', radius}
+  F.pill = s => {
+    const size = (s.size || 60) * S;
+    const html = s.text.replace(/\*([^*]+)\*([,.:;!?]*)/g, `<span style="color:${s.kw || '#D61833'}">$1$2</span>`);
+    const b = el('div', { position: 'absolute', left: (s.at ? s.at[0] : .5) * W + 'px', top: (s.at ? s.at[1] : .63) * H + 'px', whiteSpace: 'nowrap', direction: 'rtl',
+      fontFamily: s.font || 'Heebo', fontWeight: s.weight || 800, fontSize: size + 'px', lineHeight: 1, color: s.color || '#111', background: s.bg || '#fff',
+      padding: `${.29 * size}px ${.45 * size}px`, borderRadius: (s.radius ?? .38) * size + 'px', boxShadow: `0 ${3 * S}px ${14 * S}px rgba(0,0,0,.18)` }, root, html);
+    return lt => {
+      const p = prog(lt, 0, s.popDur || .12), e = 1 - Math.pow(1 - p, 3);
+      b.style.transform = `translate(-50%,-50%) scale(${s.pop === false ? 1 : .82 + .18 * e})`;
+      b.style.opacity = s.fade === false ? 1 : (1 - outP(lt, s.dur, .05));
+    };
+  };
+
   // FLASH: full-frame color flash (on reveals / beat drops). {color, peak}
   F.flash = s => {
     const f = el('div', { position: 'absolute', inset: 0, background: s.color || '#fff' });
